@@ -17,6 +17,10 @@
   <a href="https://github.com/VeryMath/AI4Math-Evolving"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/VeryMath/AI4Math-Evolving?style=social"></a>
 </p>
 
+## 更新记录
+
+- **2026-12-10** — 修正 OpenEvolve 项目验证器，验证失败时返回非零退出码。 [#4](https://github.com/VeryMath/AI4Math-Evolving/pull/4)
+
 ## 这个仓库是什么
 
 这个仓库是 AI4Math 演化式 agent workflow 的技能入口。目前重点是有边界的 OpenEvolve 实验会话：对算法、证明候选和反例逐轮修改、评估、数学核查，并记录失败反馈。
