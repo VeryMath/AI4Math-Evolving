@@ -20,6 +20,7 @@ evaluation loops, and skill refinement.
 
 ## Changelog
 
+- **2026-12-10** — Add Git Tree SHA version checks, local-change protection, task version records, and CI validation for Skills.
 - **2026-12-10** — Corrected the OpenEvolve project validator to return a nonzero exit code when validation fails. [#4](https://github.com/VeryMath/AI4Math-Evolving/pull/4)
 
 ## What This Repository Is
@@ -115,3 +116,8 @@ CI runs local mathematical checks without provider credentials.
 Do not commit provider API keys, plaintext model credentials, `.env` files,
 OpenEvolve run logs with secrets, generated checkpoints, or private experiment
 outputs. Public examples should be sanitized and safe to redistribute.
+
+
+## Skill Version Maintenance
+
+Keep the full Git checkout and existing linked installation; Python 3.10+ and Git are sufficient. The shared checker is `scripts/check_skill_version.py`. Pass the absolute Skill path and a task-specific record directory outside the installed checkout. Checking fetches Git objects without changing working files; update only with approval, and keep the selected version fixed during the task. Isolated Skill copies or archives without Git history cannot establish a source version. Add a dated one-sentence changelog entry to each root README when changing Skills. Run `python -B scripts/test_skill_version.py` and `python -B scripts/check_skill_version.py --validate` to validate maintenance.
