@@ -1,0 +1,13 @@
+{
+  "repository": "VeryMath/AI4Math-Evolving",
+  "ref": "main",
+  "skills": {
+    "SKILL.md": ".",
+    "skills/openevolve-experiment-workflow/SKILL.md": "skills/openevolve-experiment-workflow"
+  },
+  "dependencies": {},
+  "readmes": [
+    "README.md",
+    "README.zh-CN.md"
+  ]
+}
