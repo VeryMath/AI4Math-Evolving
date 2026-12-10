@@ -18,6 +18,10 @@ evaluation loops, and skill refinement.
   <a href="https://github.com/VeryMath/AI4Math-Evolving"><img alt="GitHub stars" src="https://img.shields.io/github/stars/VeryMath/AI4Math-Evolving?style=social"></a>
 </p>
 
+## Changelog
+
+- **2026-12-10** — Corrected the OpenEvolve project validator to return a nonzero exit code when validation fails. [#4](https://github.com/VeryMath/AI4Math-Evolving/pull/4)
+
 ## What This Repository Is
 
 This repository is the AI4Math home for evolving-agent workflows. It currently
