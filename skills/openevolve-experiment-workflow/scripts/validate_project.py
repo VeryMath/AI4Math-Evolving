@@ -122,7 +122,7 @@ def main() -> int:
             print(f"ERROR {item['path']}: {item['message']}")
         for item in payload["warnings"]:
             print(f"WARN {item['path']}: {item['message']}")
-    return 0
+    return 0 if payload["ok"] else 1
 
 
 if __name__ == "__main__":

@@ -45,8 +45,9 @@ class ValidateProjectTests(unittest.TestCase):
             check=False,
             env=env,
         )
-        self.assertEqual(result.returncode, 0, result.stderr)
-        return json.loads(result.stdout)
+        payload = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 0 if payload["ok"] else 1, result.stderr)
+        return payload
 
     def test_valid_project(self):
         with tempfile.TemporaryDirectory() as td:
