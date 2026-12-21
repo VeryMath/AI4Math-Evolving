@@ -3,9 +3,14 @@
   "ref": "main",
   "skills": {
     "SKILL.md": ".",
+    "skills/counterexample-search/SKILL.md": "skills/counterexample-search",
+    "skills/skill-evolution/SKILL.md": "skills/skill-evolution",
     "skills/openevolve-experiment-workflow/SKILL.md": "skills/openevolve-experiment-workflow"
   },
-  "dependencies": {},
+  "dependencies": {
+    "skills/counterexample-search": ["skills/openevolve-experiment-workflow/examples/mathematical_evolution.py"],
+    "skills/skill-evolution": ["skills/counterexample-search", "skills/openevolve-experiment-workflow/examples/mathematical_evolution.py"]
+  },
   "readmes": [
     "README.md",
     "README.zh-CN.md"

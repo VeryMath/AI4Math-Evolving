@@ -8,7 +8,7 @@ evaluation loops, and skill refinement.
 [中文说明](README.zh-CN.md) · [Contributors](CONTRIBUTORS.md) · [Skill packages](#skill-packages) · [Installation](#installation) · [Quick start](#quick-start) · [Security model](#security-and-scope)
 
 ![version](https://img.shields.io/badge/version-0.2.0-blue)
-![skills](https://img.shields.io/badge/skills-1-2ea44f)
+![skills](https://img.shields.io/badge/skills-3-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -20,6 +20,7 @@ evaluation loops, and skill refinement.
 
 ## Changelog
 
+- **2026-12-21** — Add exact counterexample search and held-out evaluation of Skill revisions.
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
 - **2026-12-10** — Corrected the OpenEvolve project validator to return a nonzero exit code when validation fails. [#4](https://github.com/VeryMath/AI4Math-Evolving/pull/4)
 
@@ -36,6 +37,8 @@ workflow.
 
 | Package | Use it for | Start here |
 | --- | --- | --- |
+| [counterexample-search](skills/counterexample-search/) | Generate and certify witnesses | [Hamiltonian cycles](skills/counterexample-search/README.md) |
+| [skill-evolution](skills/skill-evolution/) | Test a rule change against independent cases | [Cut vertices](skills/skill-evolution/README.md) |
 | [`openevolve-experiment-workflow`](skills/openevolve-experiment-workflow/) | Evolve algorithms, proof candidates, and counterexamples; evaluate each change and record mathematical verification and failures. | [`README`](skills/openevolve-experiment-workflow/README.md) · [`SKILL`](skills/openevolve-experiment-workflow/SKILL.md) |
 
 ## Installation
@@ -48,6 +51,8 @@ Please install these AI4Math Skills for me.
 Repository: https://github.com/VeryMath/AI4Math-Evolving.git
 Branch: main
 Skill paths:
+- skills/counterexample-search
+- skills/skill-evolution
 - skills/openevolve-experiment-workflow
 
 Steps:
@@ -65,6 +70,8 @@ Manual fallback for Codex-style local discovery:
 git clone https://github.com/VeryMath/AI4Math-Evolving.git
 cd AI4Math-Evolving
 mkdir -p ~/.codex/skills
+ln -s "$PWD/skills/counterexample-search" ~/.codex/skills/counterexample-search
+ln -s "$PWD/skills/skill-evolution" ~/.codex/skills/skill-evolution
 ln -s "$PWD/skills/openevolve-experiment-workflow" ~/.codex/skills/openevolve-experiment-workflow
 ```
 
@@ -90,6 +97,7 @@ skills/openevolve-experiment-workflow/SKILL.md
 - `README.md` and `README.zh-CN.md`: repository map and installation.
 - `SKILL.md`: route tasks to the package.
 - `skills/openevolve-experiment-workflow/`: workflow, examples, and references.
+- `skills/counterexample-search/` and `skills/skill-evolution/` use the graph evaluator in the original workflow. Keep the three packages together.
 - `tests/`: script behavior, metadata, links, and mathematical verification.
 
 Experiment logs, checkpoints, provider settings, and generated outputs belong in
