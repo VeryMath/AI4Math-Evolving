@@ -22,6 +22,9 @@ scripts, and references.
 
 ## Packages
 
+- [counterexample-search](skills/counterexample-search/SKILL.md) for a bounded witness search and a checkable disproof.
+- [skill-evolution](skills/skill-evolution/SKILL.md) for proposing a targeted rule change and comparing versions on held-out cases.
+
 - `skills/openevolve-experiment-workflow/`: evolve algorithms, proof
   candidates, and counterexamples through candidate changes, evaluation,
   mathematical verification, and failure feedback; use OpenEvolve when configured.

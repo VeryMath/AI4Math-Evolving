@@ -7,7 +7,7 @@
 [English](README.md) · [贡献者](CONTRIBUTORS.md) · [技能包](#技能包) · [安装](#安装) · [快速开始](#快速开始) · [安全边界](#安全边界)
 
 ![version](https://img.shields.io/badge/version-0.2.0-blue)
-![skills](https://img.shields.io/badge/skills-1-2ea44f)
+![skills](https://img.shields.io/badge/skills-3-2ea44f)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
@@ -19,6 +19,7 @@
 
 ## 更新记录
 
+- **2026-12-21** — 新增反例搜索、精确核查和技能规则的留出评测。
 - **2026-12-10** — 增加统一的 Skill 版本检查规范，基于 Git Tree SHA 检查更新，保护本地修改并记录科研任务版本，提供 CI 验证。
 - **2026-12-10** — 修正 OpenEvolve 项目验证器，验证失败时返回非零退出码。 [#4](https://github.com/VeryMath/AI4Math-Evolving/pull/4)
 
@@ -32,6 +33,8 @@
 
 | 包 | 适用任务 | 入口 |
 | --- | --- | --- |
+| [counterexample-search](skills/counterexample-search/) | 搜索反例并提供可复核证书 | [Hamilton 圈](skills/counterexample-search/README.zh-CN.md) |
+| [skill-evolution](skills/skill-evolution/) | 比较新旧规则在留出题上的表现 | [割点判据](skills/skill-evolution/README.zh-CN.md) |
 | [`openevolve-experiment-workflow`](skills/openevolve-experiment-workflow/) | 演化算法、证明候选和反例，逐轮评估修改，记录数学核查与失败反馈。 | [`README`](skills/openevolve-experiment-workflow/README.md) · [`SKILL`](skills/openevolve-experiment-workflow/SKILL.md) |
 
 ## 安装
@@ -44,6 +47,8 @@
 仓库：https://github.com/VeryMath/AI4Math-Evolving.git
 分支：main
 Skill 路径：
+- skills/counterexample-search
+- skills/skill-evolution
 - skills/openevolve-experiment-workflow
 
 请执行：
@@ -61,6 +66,8 @@ Codex 风格本地 discovery 的手工 fallback：
 git clone https://github.com/VeryMath/AI4Math-Evolving.git
 cd AI4Math-Evolving
 mkdir -p ~/.codex/skills
+ln -s "$PWD/skills/counterexample-search" ~/.codex/skills/counterexample-search
+ln -s "$PWD/skills/skill-evolution" ~/.codex/skills/skill-evolution
 ln -s "$PWD/skills/openevolve-experiment-workflow" ~/.codex/skills/openevolve-experiment-workflow
 ```
 
@@ -86,6 +93,7 @@ skills/openevolve-experiment-workflow/SKILL.md
 - `README.md` 与 `README.zh-CN.md`：仓库说明与安装入口。
 - `SKILL.md`：引导任务使用对应技能包。
 - `skills/openevolve-experiment-workflow/`：工作流程、示例与参考资料。
+- `skills/counterexample-search/` 和 `skills/skill-evolution/` 共用原工作流程中的图论检查程序。请保留三个同级目录。
 - `tests/`：脚本行为、元信息、链接与数学验证。
 
 实验日志、checkpoint、provider 设置和生成输出应放在任务本地输出目录，不要放在公开根目录。
