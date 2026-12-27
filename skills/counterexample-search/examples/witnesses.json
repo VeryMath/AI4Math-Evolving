@@ -1,0 +1,5 @@
+[
+  {"kind":"function", "coefficients":[0,1,-1], "point":"1/2"},
+  {"kind":"matrix", "matrix":[[1,2],[2,1]], "vector":[1,-1]},
+  {"kind":"orbit", "matrix":[[0,-1],[1,0]], "start":[1,0], "steps":8}
+]

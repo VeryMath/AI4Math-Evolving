@@ -22,3 +22,16 @@ If verification is unavailable, identify the missing evidence.
 5. Return the concrete instance, hypothesis checklist, exact contradiction and scope. Exhausting the budget without a witness leaves the general statement open.
 
 See [worked example](README.md) or [中文示例](README.zh-CN.md) for a reproducible check.
+
+## Exact witnesses beyond graphs
+
+Use [witnesses.py](scripts/witnesses.py) with [the three inputs](examples/witnesses.json) for the
+specific implications below. Each record returns the input, hypothesis checks and certificate.
+For a different statement, spell out its own implication and use a separate verifier.
+
+- A continuous polynomial vanishing at both ends of [0,1] need not be nonpositive. Coefficients are in ascending order. Evaluate at the proposed rational point.
+- A symmetric matrix with positive diagonal need not be positive semidefinite. Supply a vector with strictly negative quadratic form.
+- Orthogonal iteration need not converge. Verify orthogonality, every full-state transition and the first return. A nontrivial periodic orbit has two distinct constant subsequences.
+
+Numerical candidates, failed hypotheses and a bounded search without a witness cannot refute
+the claim. A shorter orbit budget can only exclude a return up to that budget for that initial state.

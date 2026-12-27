@@ -1,6 +1,12 @@
 {
   "repository": "VeryMath/AI4Math-Evolving",
   "ref": "main",
+  "schema_version": 2,
+  "packages": {
+    "skills/counterexample-search":{"id":"counterexample-search","version":"0.3.0-preview.1","channel":"preview","result_impact":"implementation","change":"Check function, matrix and periodic orbit witnesses exactly.","checks":["python skills/counterexample-search/scripts/witnesses.py"]},
+    "skills/skill-evolution":{"id":"skill-evolution","version":"0.2.0-preview.1","channel":"preview","result_impact":"none","change":"Resolve recursive verifier dependencies.","checks":["python skills/skill-evolution/scripts/evolve.py"]},
+    "skills/openevolve-experiment-workflow":{"id":"openevolve-experiment-workflow","version":"0.2.0-preview.1","channel":"preview","result_impact":"none","change":"Register the bounded mathematical search examples.","checks":["python skills/openevolve-experiment-workflow/examples/mathematical_evolution.py --case all --rounds 10"]}
+  },
   "skills": {
     "SKILL.md": ".",
     "skills/counterexample-search/SKILL.md": "skills/counterexample-search",
