@@ -12,3 +12,11 @@ Run from this package in a full checkout.
 python3 scripts/search.py --max-order 3
 python3 scripts/search.py --max-order 4
 ```
+
+## Exact rational checks
+
+Run `python3 scripts/witnesses.py examples/witnesses.json` with Python 3.10+. The supplied
+polynomial x(1−x) is positive at 1/2 despite two zero endpoints. The symmetric matrix with
+diagonal 1 and off-diagonal 2 has quadratic form −2 at (1,−1). The quarter turn repeats
+(1,0) after four steps and misses convergence. See [the exact hypotheses](SKILL.md).
+Use integers or rational strings. Decimal JSON numbers stay unverified.
